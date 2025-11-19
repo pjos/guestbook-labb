@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Gästbook</title>
+   </head>
+   <body>
+      <h3>Välkommen till gästboken</h3>
+      <hr>
+      <form action="/entries" method="POST">
+         <label>Namn</label>
+         <input type="text" name="name" placeholder="Namn ">
+         <label>Meddelande</label>
+         <input type="text" name= "message" placeholder="Meddelande ">
+         <button type="submit">Lägg till</button>
+      </form>      
+      <hr>
+      <table>
+         <thead>
+            <th>#</th>
+            <th>Namn</th>
+            <th>Datum</th>
+            <th>Meddelande</th>
+         </thead>
+         {% for data in entries %}
+         <tbody>
+            <td><a href="/delete/{{data.id}}" type="button">Delete</a>&emsp;</td>
+            <td>{{data.name}}&emsp;</td>
+            <td>{{data.created_at | pretty_date }}&emsp;</td>
+            <td>{{data.message}}</td>
+         </tbody>
+         {% endfor%}
+      </table>
+      <hr>
+   </body>
+</html>
